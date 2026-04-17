@@ -1,10 +1,16 @@
 import google.generativeai as genai
 import json
 import os
+from dotenv import load_dotenv  
 
-os.environ["GEMINI_API_KEY"] = "AQ.Ab8RN6JslAxepumr2ftE1npiSFOJ8A7dFcY29TA-Ar4-v9tH7g"
+load_dotenv()
 
-genai.configure(api_key=os.environ["GEMINI_API_KEY"])
+api_key = os.getenv("GEMINI_API_KEY")
+
+if not api_key:
+    raise ValueError("GEMINI_API_KEY not found in .env file")
+
+genai.configure(api_key=api_key)
 
 # Find available models
 def get_available_models():
